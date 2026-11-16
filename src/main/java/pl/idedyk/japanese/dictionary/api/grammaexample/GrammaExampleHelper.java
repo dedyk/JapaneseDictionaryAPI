@@ -299,6 +299,10 @@ public class GrammaExampleHelper {
 	
 	public static boolean isGenerateNounGrammaExample(List<DictionaryEntryType> dictionaryEntryTypeList, DictionaryEntryType dictionaryEntryType) {
 		
+		if (getNounDictionaryEntryTypePredicate().test(dictionaryEntryType) == false) { // czy to jest rzeczownik, jesli nie
+			return false;
+		}
+		
 		// ile jest typow rzeczownikow
 		long nounDictionaryEntryTypeCount = dictionaryEntryTypeList.stream().filter(getNounDictionaryEntryTypePredicate()).count();
 		
