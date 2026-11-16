@@ -12,6 +12,7 @@ import pl.idedyk.japanese.dictionary.api.example.dto.ExampleGroupTypeElements;
 import pl.idedyk.japanese.dictionary.api.example.dto.ExampleRequest;
 import pl.idedyk.japanese.dictionary.api.gramma.dto.GrammaFormConjugateResult;
 import pl.idedyk.japanese.dictionary.api.gramma.dto.GrammaFormConjugateResultType;
+import pl.idedyk.japanese.dictionary.api.grammaexample.GrammaExampleHelper;
 import pl.idedyk.japanese.dictionary.api.keigo.KeigoHelper;
 
 public class ExampleManager {
@@ -36,12 +37,7 @@ public class ExampleManager {
 		} else if (dictionaryEntryType == DictionaryEntryType.WORD_ADJECTIVE_NA) {
 			result = AdjectiveNaExampler.makeAll(exampleRequest, grammaFormCache, addVirtual);
 
-		} else if (dictionaryEntryType == DictionaryEntryType.WORD_NOUN || 
-				dictionaryEntryType == DictionaryEntryType.WORD_ADJECTIVE_NO ||
-				dictionaryEntryType == DictionaryEntryType.WORD_TEMPORAL_NOUN ||
-				dictionaryEntryType == DictionaryEntryType.WORD_ADVERBIAL_NOUN ||
-				dictionaryEntryType == DictionaryEntryType.WORD_PROPER_NOUN) {
-			
+		} else if (GrammaExampleHelper.isGenerateNounGrammaExample(exampleRequest.getDictionaryEntryTypeList(), dictionaryEntryType) == true) { // czy to rzeczownik i chcemy generowac dla wlasciwego typu, aby nie generowac duplikatow
 			result = NounExampler.makeAll(exampleRequest, grammaFormCache, addVirtual);
 
 		} else if (dictionaryEntryType == DictionaryEntryType.WORD_VERB_U

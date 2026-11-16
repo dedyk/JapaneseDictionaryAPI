@@ -8,6 +8,7 @@ import pl.idedyk.japanese.dictionary.api.gramma.dto.GrammaFormConjugateGroupType
 import pl.idedyk.japanese.dictionary.api.gramma.dto.GrammaFormConjugateRequest;
 import pl.idedyk.japanese.dictionary.api.gramma.dto.GrammaFormConjugateResult;
 import pl.idedyk.japanese.dictionary.api.gramma.dto.GrammaFormConjugateResultType;
+import pl.idedyk.japanese.dictionary.api.grammaexample.GrammaExampleHelper;
 import pl.idedyk.japanese.dictionary.api.keigo.KeigoHelper;
 
 public class GrammaConjugaterManager {
@@ -31,14 +32,9 @@ public class GrammaConjugaterManager {
 		} else if (dictionaryEntryType == DictionaryEntryType.WORD_ADJECTIVE_NA) {
 			return AdjectiveNaGrammaConjugater.makeAll(grammaFormConjugateRequest, grammaFormCache, forceDictionaryEntryType, addVirtual);
 
-		} else if (dictionaryEntryType == DictionaryEntryType.WORD_NOUN || 
-				dictionaryEntryType == DictionaryEntryType.WORD_ADJECTIVE_NO ||
-				dictionaryEntryType == DictionaryEntryType.WORD_TEMPORAL_NOUN ||
-				dictionaryEntryType == DictionaryEntryType.WORD_ADVERBIAL_NOUN ||
-				dictionaryEntryType == DictionaryEntryType.WORD_PROPER_NOUN) {
-			
+		} else if (GrammaExampleHelper.isGenerateNounGrammaExample(grammaFormConjugateRequest.getDictionaryEntryTypeList(), dictionaryEntryType) == true) { // czy to rzeczownik i chcemy generowac dla wlasciwego typu, aby nie generowac duplikatow
 			return NounGrammaConjugater.makeAll(grammaFormConjugateRequest, grammaFormCache, forceDictionaryEntryType, addVirtual);
-
+						
 		} else if (dictionaryEntryType == DictionaryEntryType.WORD_VERB_U
 				|| dictionaryEntryType == DictionaryEntryType.WORD_VERB_RU
 				|| dictionaryEntryType == DictionaryEntryType.WORD_VERB_IRREGULAR) {

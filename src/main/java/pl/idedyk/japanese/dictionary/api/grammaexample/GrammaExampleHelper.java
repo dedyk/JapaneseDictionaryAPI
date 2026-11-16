@@ -1,6 +1,7 @@
 package pl.idedyk.japanese.dictionary.api.grammaexample;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 import pl.idedyk.japanese.dictionary.api.dto.DictionaryEntry;
 import pl.idedyk.japanese.dictionary.api.dto.DictionaryEntryType;
@@ -286,5 +287,85 @@ public class GrammaExampleHelper {
 		virtualDictionaryEntry.setRomaji(grammaFormConjugateResult.getRomaji());
 		
 		return new GrammaFormConjugateRequest(virtualDictionaryEntry);
+	}
+	
+	private static Predicate<DictionaryEntryType> getNounDictionaryEntryTypePredicate() {
+		return (p) -> p == DictionaryEntryType.WORD_NOUN || 
+				p == DictionaryEntryType.WORD_ADJECTIVE_NO ||
+				p == DictionaryEntryType.WORD_TEMPORAL_NOUN ||
+				p == DictionaryEntryType.WORD_ADVERBIAL_NOUN ||
+				p == DictionaryEntryType.WORD_PROPER_NOUN;
+	}
+	
+	public static boolean isGenerateNounGrammaExample(List<DictionaryEntryType> dictionaryEntryTypeList, DictionaryEntryType dictionaryEntryType) {
+		
+		// ile jest typow rzeczownikow
+		long nounDictionaryEntryTypeCount = dictionaryEntryTypeList.stream().filter(getNounDictionaryEntryTypePredicate()).count();
+		
+		if (nounDictionaryEntryTypeCount == 0) { // to nie jest rzeczownik
+			return false;
+			
+		} else if (nounDictionaryEntryTypeCount == 1) { // jezeli tylko jeden to pokazujemy to co jest aktualnie
+			return true;
+			
+		} else if (nounDictionaryEntryTypeCount > 1) { // jezeli jest ich wiecej to pokazujemy tylko jeden typ, gdyz pozostale sa takie same
+			
+			if (dictionaryEntryTypeList.contains(DictionaryEntryType.WORD_NOUN) == true) {
+				
+				if (dictionaryEntryType == DictionaryEntryType.WORD_NOUN) {
+					return true;
+					
+				} else {
+					return false;
+				}
+			}
+			
+			if (dictionaryEntryTypeList.contains(DictionaryEntryType.WORD_ADJECTIVE_NO) == true) {
+				
+				if (dictionaryEntryType == DictionaryEntryType.WORD_ADJECTIVE_NO) {
+					return true;
+					
+				} else {
+					return false;
+				}
+			}
+
+			if (dictionaryEntryTypeList.contains(DictionaryEntryType.WORD_TEMPORAL_NOUN) == true) {
+				
+				if (dictionaryEntryType == DictionaryEntryType.WORD_TEMPORAL_NOUN) {
+					return true;
+					
+				} else {
+					return false;
+				}
+			}
+
+			if (dictionaryEntryTypeList.contains(DictionaryEntryType.WORD_ADVERBIAL_NOUN) == true) {
+				
+				if (dictionaryEntryType == DictionaryEntryType.WORD_ADVERBIAL_NOUN) {
+					return true;
+					
+				} else {
+					return false;
+				}
+			}
+
+			if (dictionaryEntryTypeList.contains(DictionaryEntryType.WORD_PROPER_NOUN) == true) {
+				
+				if (dictionaryEntryType == DictionaryEntryType.WORD_PROPER_NOUN) {
+					return true;
+					
+				} else {
+					return false;
+				}
+			}
+			
+			// wiecej mozliwosci nie ma
+			return false;
+			
+		} else { // to nigdy nie powinno zdarzyc sie
+			return false;
+		}			
+
 	}
 }
