@@ -2822,7 +2822,8 @@ public class VerbExampler {
 			{ "%sきゃいけない", "%sきゃいけない", "%skya ikenai" },
 			{ "%sきゃ", "%sきゃ", "%skya" },
 			{ "%sいといけない", "%sいといけない", "%si to ikenai" },
-			{ "%sいと", "%sいと", "%si to" },				
+			{ "%sいと", "%sいと", "%si to" },
+			{ "%sくっちゃ", "%sくっちゃ", "%skuccha" },
 		};
 
 		GrammaFormConjugateResult informalPresentNegativeForm = grammaFormCache
