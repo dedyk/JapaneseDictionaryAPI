@@ -413,6 +413,7 @@ public class VerbExampler {
 			{ "%sいなかった",  "%sいなかった",  "%s inakatta",  "Forma nieformalna, przeczenie czasu przeszłego"},
 			
 			{ "%sる",  "%sる",  "%sru",  "Forma potoczna, twierdzenie czasu teraźniejszego"},
+			{ "%sん",  "%sん",  "%sn",  "Forma potoczna, twierdzenie czasu teraźniejszego"},
 			{ "%sない ",  "%sない ",  "%snai",  "Forma potoczna, przeczenie czasu teraźniejszego"},
 			{ "%sた",  "%sた",  "%sta",  "Forma potoczna, twierdzenie czasu przeszłego"},
 			{ "%sなかった",  "%sなかった",  "%snakatta",  "Forma potoczna, przeczenie czasu przeszłego"},
