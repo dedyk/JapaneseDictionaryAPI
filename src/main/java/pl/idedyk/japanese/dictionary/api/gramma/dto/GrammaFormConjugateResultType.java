@@ -14,6 +14,9 @@ public enum GrammaFormConjugateResultType {
 	
 	ADJECTIVE_I_VIRTUAL("Wirtualny typ", false),
 	
+	ADJECTIVE_I_BA_AFFIRMATIVE("Twierdzenie", "Jeżeli jesteś", true),
+	ADJECTIVE_I_BA_NEGATIVE("Przeczenie", "Jeżeli nie jesteś", true),
+	
 	ADJECTIVE_I_KEIGO_LOW("Forma modestywna (skromna)", true),
 	
 	ADJECTIVE_NA_INFORMAL_PRESENT("Twierdzenie, czas teraźniejszy", true),

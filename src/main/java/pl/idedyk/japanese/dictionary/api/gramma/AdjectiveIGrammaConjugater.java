@@ -69,6 +69,16 @@ public class AdjectiveIGrammaConjugater {
 		
 		result.add(teForm);
 		
+		// forma ba
+		GrammaFormConjugateGroupTypeElements baForm = new GrammaFormConjugateGroupTypeElements();
+		
+		baForm.setGrammaFormConjugateGroupType(GrammaFormConjugateGroupType.ADJECTIVE_I_BA);
+		
+		baForm.getGrammaFormConjugateResults().add(makeBaAffirmativeForm(grammaFormConjugateRequest));
+		baForm.getGrammaFormConjugateResults().add(makeBaNegativeForm(grammaFormConjugateRequest));
+		
+		result.add(baForm);
+		
 		// forma honoryfikatywna
 		GrammaFormConjugateGroupTypeElements keigoForm = new GrammaFormConjugateGroupTypeElements();
 		
@@ -95,7 +105,7 @@ public class AdjectiveIGrammaConjugater {
 
 		return result;		
 	}
-	
+
 	private static GrammaFormConjugateResult makeVirtualForm(GrammaFormConjugateRequest grammaFormConjugateRequest) {
 		
 		// wirtualna metoda bez "i" na koncu i ewentualne przerobienie ii na yoi
@@ -318,6 +328,48 @@ public class AdjectiveIGrammaConjugater {
 		if (romaji.endsWith("i") == false) {
 			throw new RuntimeException("currentRomaji.endsWith(i) == false: " + romaji);
 		}
+	}
+	
+	private static GrammaFormConjugateResult makeBaAffirmativeForm(GrammaFormConjugateRequest grammaFormConjugateRequest) {
+		final String postfixKana1 = "ければ";
+		final String postfixRomaji1 = "kereba";
+
+		GrammaFormConjugateResult adjectiveGrammaConjugateForm1 = makeAdjectiveGrammaConjugateForm(grammaFormConjugateRequest, GrammaFormConjugateResultType.ADJECTIVE_I_BA_AFFIRMATIVE,
+				postfixKana1, postfixRomaji1);
+		
+		// potoczna
+		final String postfixKana2 = "けりゃ";
+		final String postfixRomaji2 = "kerya";
+
+		GrammaFormConjugateResult adjectiveGrammaConjugateForm2 = makeAdjectiveGrammaConjugateForm(grammaFormConjugateRequest, GrammaFormConjugateResultType.ADJECTIVE_I_BA_AFFIRMATIVE,
+				postfixKana2, postfixRomaji2);
+		
+		adjectiveGrammaConjugateForm2.setInfo("Potocznie, często pojawia się w dialogach anime, mangi i codziennych rozmowach");
+		
+		adjectiveGrammaConjugateForm1.setAlternative(adjectiveGrammaConjugateForm2);
+				
+		return adjectiveGrammaConjugateForm1;
+	}
+	
+	private static GrammaFormConjugateResult makeBaNegativeForm(GrammaFormConjugateRequest grammaFormConjugateRequest) {
+		final String postfixKana1 = "くなければ";
+		final String postfixRomaji1 = "kunakereba";
+
+		GrammaFormConjugateResult adjectiveGrammaConjugateForm1 = makeAdjectiveGrammaConjugateForm(grammaFormConjugateRequest, GrammaFormConjugateResultType.ADJECTIVE_I_BA_NEGATIVE,
+				postfixKana1, postfixRomaji1);
+		
+		// potoczna
+		final String postfixKana2 = "くなけりゃ";
+		final String postfixRomaji2 = "kunakerya";
+
+		GrammaFormConjugateResult adjectiveGrammaConjugateForm2 = makeAdjectiveGrammaConjugateForm(grammaFormConjugateRequest, GrammaFormConjugateResultType.ADJECTIVE_I_BA_NEGATIVE,
+				postfixKana2, postfixRomaji2);
+		
+		adjectiveGrammaConjugateForm2.setInfo("Potocznie, często pojawia się w dialogach anime, mangi i codziennych rozmowach");
+		
+		adjectiveGrammaConjugateForm1.setAlternative(adjectiveGrammaConjugateForm2);
+				
+		return adjectiveGrammaConjugateForm1;
 	}
 	
 	private static boolean isKanaI(GrammaFormConjugateRequest grammaFormConjugateRequest) {

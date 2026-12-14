@@ -65,6 +65,7 @@ public enum GrammaFormConjugateGroupType {
 	
 	VERB_CONJECTURAL("Forma przypuszczająca"),
 	
+	ADJECTIVE_I_BA("Forma warunkowa (forma ba)"),
 	VERB_BA("Forma warunkowa (forma ba)"),
 	
 	VERB_KEIGO("Keigo"),
